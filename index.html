@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srinath A — Engineering Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF9F5;
+    --bg-alt:#F3F1EA;
+    --fg:#1B1A17;
+    --muted:#6E6C63;
+    --line:#E3E0D6;
+    --accent:#D9480B;
+    --accent-soft:#F3D9C8;
+    --card:#FFFFFF;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  a{color:var(--fg);text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  img{max-width:100%;display:block;}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;}
+  .brand .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;}
+  nav.links{display:flex;gap:26px;flex-wrap:wrap;}
+  nav.links a{font-size:13.5px;color:var(--muted);transition:color .15s;}
+  nav.links a:hover{color:var(--fg);}
+  .nav-toggle{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:var(--fg);}
+  @media (max-width:820px){
+    nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 0;}
+    nav.links.open{display:flex;}
+    nav.links a{padding:12px 32px;border-top:1px solid var(--line);}
+    .nav-toggle{display:block;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:100px 0 70px;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    background-position:center -1px;
+    -webkit-mask-image:linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+    mask-image:linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+    z-index:0;
+  }
+  .hero-content{position:relative;z-index:1;}
+  .hero .rule{width:44px;height:2px;background:var(--muted);margin-bottom:18px;display:inline-block;vertical-align:middle;}
+  .hero h1{
+    font-size:clamp(40px,6.4vw,76px);
+    line-height:1.02;
+    margin-top:18px;
+    max-width:820px;
+  }
+  .accent-underline{
+    display:inline-block;width:120px;height:3px;background:var(--accent);margin:26px 0;
+  }
+  .hero p.lede{
+    font-size:18px;color:var(--muted);max-width:560px;margin:0 0 30px;
+  }
+  .hero p.desc{
+    font-size:15px;color:var(--muted);max-width:640px;margin:0 0 34px;
+  }
+  .cta-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
+  .btn{
+    background:var(--fg);color:var(--bg);
+    padding:14px 26px;border-radius:999px;font-size:14px;font-weight:600;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn.secondary{background:transparent;color:var(--fg);border:1px solid var(--line);}
+  .link-quiet{font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:2px;}
+
+  .stat-row{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+    margin-top:64px;padding-top:26px;border-top:1px solid var(--line);
+  }
+  .stat .eyebrow{margin-bottom:8px;}
+  .stat strong{font-size:16px;font-weight:600;}
+  @media (max-width:700px){.stat-row{grid-template-columns:repeat(2,1fr);row-gap:26px;}}
+
+  /* SECTION SCAFFOLD */
+  section{padding:90px 0;border-top:1px solid var(--line);}
+  section:first-of-type{border-top:none;}
+  .sec-head{display:flex;gap:18px;align-items:baseline;margin-bottom:14px;}
+  .sec-num{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-size:13px;}
+  .sec-head h2{font-size:clamp(30px,4vw,44px);}
+  .sec-intro{color:var(--muted);max-width:640px;font-size:15.5px;margin-top:18px;}
+  .sec-top-flex{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap;}
+
+  /* MINDSET CARDS */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;}
+  @media (max-width:760px){.grid-2{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;}
+  .card h3{font-size:20px;margin-bottom:12px;}
+  .card p{color:var(--muted);font-size:14.5px;margin:0 0 16px;}
+  .proof{display:flex;flex-wrap:wrap;gap:8px;}
+  .proof span{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--fg);
+    background:var(--bg-alt);border:1px solid var(--line);padding:5px 10px;border-radius:999px;
+  }
+
+  /* WHO I AM */
+  .who-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;margin-top:40px;}
+  @media (max-width:820px){.who-grid{grid-template-columns:1fr;}}
+  .who-grid p{margin:0 0 20px;font-size:15.5px;}
+  .photo-slot{
+    aspect-ratio:4/5;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px),linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:32px 32px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:20px;
+  }
+  /* Shared photo frame — applies once a placeholder div becomes a real <img> */
+  img.photo-slot,
+  img.gallery-slot{
+    display:block;
+    width:100%;
+    object-fit:cover;
+    object-position:center;
+    padding:0;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:10px;
+    box-shadow:0 1px 2px rgba(27,26,23,0.04);
+  }
+  img.photo-slot{aspect-ratio:4/5;}
+  img.gallery-slot{aspect-ratio:4/3;}
+  .kv-table{margin-top:24px;border-top:1px solid var(--line);}
+  .kv-row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .kv-row .k{font-family:'IBM Plex Mono',monospace;color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.06em;padding-top:2px;}
+  .kv-row .v{text-align:right;max-width:60%;}
+  .leadership-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .leadership-tags span{
+    font-size:13px;border:1px solid var(--line);padding:8px 14px;border-radius:999px;background:var(--card);
+  }
+
+  /* FOUNDATION */
+  .foundation-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:44px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .foundation-col{background:var(--card);padding:26px 26px 30px;}
+  @media (max-width:900px){.foundation-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.foundation-grid{grid-template-columns:1fr;}}
+  .foundation-col h4{font-size:14px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .foundation-col h4::before{content:"";width:6px;height:6px;background:var(--accent);border-radius:50%;display:inline-block;}
+  .foundation-col ul{margin:0 0 14px;padding:0;list-style:none;}
+  .foundation-col li{font-size:13.5px;color:var(--muted);padding:5px 0;border-bottom:1px dashed var(--line);}
+  .foundation-col li:last-child{border-bottom:none;}
+  .foundation-col .tool-label{font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:10px;display:block;}
+  .philosophy{
+    margin-top:40px;border:1px solid var(--line);border-radius:14px;background:var(--bg-alt);
+    padding:28px 32px;font-family:'Fraunces',serif;font-style:italic;font-size:19px;font-weight:500;line-height:1.5;
+  }
+
+  /* JOURNEY / PROJECTS */
+  .project{
+    border:1px solid var(--line);border-radius:16px;background:var(--card);
+    padding:32px;margin-top:28px;
+  }
+  .project-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:6px;}
+  .project-head h3{font-size:23px;max-width:640px;}
+  .tag-org{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);border:1px solid var(--accent-soft);background:#FCEEE4;padding:5px 10px;border-radius:999px;white-space:nowrap;}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px;}
+  @media (max-width:760px){.field-grid{grid-template-columns:1fr;}}
+  .field .eyebrow{margin-bottom:6px;}
+  .field p{margin:0;font-size:14.5px;color:var(--fg);}
+  .evidence{
+    margin-top:22px;border-left:2px solid var(--accent);padding:4px 0 4px 16px;
+    font-size:14px;color:var(--muted);font-style:italic;
+  }
+  .project-meta-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;}
+  .meta-slot{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+    border:1px dashed var(--line);border-radius:8px;padding:8px 14px;color:var(--muted);
+  }
+  .meta-slot.ready{border-style:solid;color:var(--fg);border-color:var(--line);}
+
+  /* INTERNSHIPS / ACHIEVEMENTS */
+  .subhead{margin-top:64px;}
+  .subhead h3{font-size:22px;margin-bottom:6px;}
+  .subhead .eyebrow{margin-bottom:10px;display:block;}
+  .intern-card{border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--card);margin-top:20px;}
+  .intern-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;}
+  .intern-top h4{font-size:18px;}
+  .intern-org{color:var(--muted);font-size:13.5px;margin:2px 0 10px;}
+  .intern-when{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);}
+  .intern-card ul{margin:10px 0;padding-left:18px;}
+  .intern-card li{font-size:14px;color:var(--muted);margin-bottom:5px;}
+  .intern-card h5{font-size:13.5px;margin:18px 0 8px;font-family:'Inter',sans-serif;font-weight:600;}
+  .gallery-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+  @media (max-width:600px){.gallery-row{grid-template-columns:repeat(2,1fr);}}
+  .gallery-slot{aspect-ratio:4/3;background:var(--bg-alt);border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;text-align:center;padding:8px;}
+
+  .milestone-card{display:flex;gap:18px;border:1px solid var(--line);border-radius:14px;padding:22px 26px;background:var(--card);margin-top:16px;align-items:flex-start;}
+  .milestone-icon{font-size:26px;line-height:1;}
+  .milestone-card h4{font-size:16px;margin-bottom:4px;}
+  .milestone-card p{margin:0;color:var(--muted);font-size:14px;}
+
+  /* VENTURE */
+  .chapter{padding:30px 0;border-top:1px dashed var(--line);}
+  .chapter:first-child{border-top:none;padding-top:0;}
+  .chapter .eyebrow{margin-bottom:8px;}
+  .chapter h3{font-size:21px;margin-bottom:12px;}
+  .chapter p{margin:0 0 12px;font-size:15px;color:var(--fg);}
+  .chapter blockquote{
+    margin:16px 0;font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--fg);
+    border-left:2px solid var(--accent);padding-left:16px;
+  }
+  .chapter ul{padding-left:18px;margin:10px 0;}
+  .chapter li{margin-bottom:6px;color:var(--muted);font-size:14.5px;}
+  .venture-close{
+    margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:26px 30px;background:var(--bg-alt);
+    font-family:'Fraunces',serif;font-size:19px;font-style:italic;
+  }
+
+  /* LEADERSHIP */
+  .lead-card{border:1px solid var(--line);border-radius:14px;padding:26px 28px;background:var(--card);margin-top:20px;}
+  .lead-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px;}
+  .lead-top h4{font-size:19px;}
+  .lead-top .since{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);}
+  .lead-field{margin-bottom:12px;}
+  .lead-field .eyebrow{margin-bottom:4px;}
+  .lead-field p{margin:0;font-size:14.5px;color:var(--fg);}
+  .lead-style{
+    margin-top:26px;padding:26px 30px;border-radius:14px;background:var(--fg);color:var(--bg);
+  }
+  .lead-style p{color:var(--bg);opacity:.9;margin:0 0 10px;font-size:15px;}
+  .lead-style p:last-child{margin-bottom:0;font-weight:600;opacity:1;}
+
+  /* BEYOND */
+  .beyond-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;}
+  @media (max-width:760px){.beyond-grid{grid-template-columns:1fr;}}
+  .values-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+  .values-row span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--card);}
+  .personal-note{
+    margin-top:40px;font-family:'Fraunces',serif;font-size:22px;font-style:italic;line-height:1.5;max-width:680px;
+  }
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:44px;}
+  @media (max-width:820px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-grid .kv-row .v{text-align:right;}
+  .profile-row a{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:16px 0;font-size:14.5px;}
+  .profile-row a:hover{color:var(--accent);}
+  .interest-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+  .interest-row span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted);}
+  .final-note{
+    margin-top:70px;padding-top:40px;border-top:1px solid var(--line);
+    font-family:'Fraunces',serif;font-size:20px;font-style:italic;max-width:720px;line-height:1.6;
+  }
+  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);}
+
+  /* GENERAL MOBILE PASS */
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    .nav-inner{padding:16px 20px;}
+    .hero{padding:70px 0 50px;}
+    .hero p.lede{font-size:16px;}
+    section{padding:60px 0;}
+    .sec-head{gap:12px;}
+    .card,.project,.intern-card,.lead-card{padding:22px;}
+    .field-grid{gap:18px;}
+    .gallery-row{grid-template-columns:repeat(2,1fr);gap:8px;}
+    .kv-row{flex-direction:column;gap:4px;}
+    .kv-row .v{text-align:left;max-width:100%;}
+    .lead-top,.intern-top,.project-head{flex-direction:column;align-items:flex-start;}
+    .stat-row{grid-template-columns:1fr 1fr;gap:20px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">Srinath A <span class="dot"></span></div>
+    <nav class="links" id="navLinks">
+      <a href="#mindset">Mindset</a>
+      <a href="#who">Who I Am</a>
+      <a href="#foundation">Foundation</a>
+      <a href="#journey">Journey</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#venture">Venture</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#beyond">Beyond</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none;padding-top:100px;">
+  <div class="wrap hero-content">
+    <span class="eyebrow"><span class="rule"></span> Electrical &amp; Electronics Engineering · VLSI Minor</span>
+    <h1>Engineering creates its greatest value when it improves people's lives.</h1>
+    <div class="accent-underline"></div>
+    <p class="lede">I don't build technology because it's exciting. I build it because real problems deserve practical solutions.</p>
+    <p class="desc">I'm Srinath A, an Electrical and Electronics Engineering student at Government College of Technology, Coimbatore. Every project I take begins with a simple question: "What problem are we actually solving?" This journal documents my engineering journey, the lessons I've learned, and the people and problems that have shaped my thinking.</p>
+    <div class="cta-row">
+      <a class="btn" href="#journey">Explore My Journey →</a>
+      <a class="link-quiet" href="resume/srinath_overall.pdf" download>Download Resume</a>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><span class="eyebrow">Based In</span><br><strong>Coimbatore, IN</strong></div>
+      <div class="stat"><span class="eyebrow">Discipline</span><br><strong>EEE · VLSI Minor</strong></div>
+      <div class="stat"><span class="eyebrow">Field Projects</span><br><strong>07</strong></div>
+      <div class="stat"><span class="eyebrow">Focus</span><br><strong>Systems that ship</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- MINDSET -->
+<section id="mindset">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>What Drives Me</h2></div>
+    <p class="sec-intro">My approach to engineering wasn't built in a classroom. It grew through conversations with users, mentors, and field engineers. These experiences taught me that understanding a problem is often more important than choosing the technology.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Start with Questions</h3>
+        <p>Before thinking about technology, I spend time understanding the problem. I ask who is affected, how they solve it today, and what would actually make their work easier.</p>
+        <div class="proof"><span>Southern Railways</span><span>Medical AI Assistant</span></div>
+      </div>
+      <div class="card">
+        <h3>Build for People</h3>
+        <p>A solution is only useful if people can adopt it naturally. Products should adapt to users — not force users to adapt to products.</p>
+        <div class="proof"><span>Southern Railways Dashboard</span></div>
+      </div>
+      <div class="card">
+        <h3>Learn Before Building</h3>
+        <p>Literature surveys, customer conversations and field visits often reveal problems that technology alone cannot.</p>
+        <div class="proof"><span>Mission GRAVITAS</span><span>Elephant Deterrence</span><span>Street Light Locator</span></div>
+      </div>
+      <div class="card">
+        <h3>Keep Improving</h3>
+        <p>Every successful project and every failed idea has helped refine the way I approach engineering.</p>
+        <div class="proof"><span>CMRG</span><span>UG Cable Locator</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO I AM -->
+<section id="who">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Who I Am</h2></div>
+    <div class="who-grid">
+      <div>
+        <p>I'm an Electrical and Electronics Engineering undergraduate at Government College of Technology, Coimbatore, with a minor in VLSI Design. My interest sits where hardware stops being a schematic and starts being something a stranger has to rely on.</p>
+        <p>Most of what I know came from projects that were inconvenient — railway yards, low-bandwidth villages, underground cable faults. I stayed with them long enough to see the second-order problems, which is where the actual engineering was.</p>
+        <p>Alongside coursework I've held leadership roles that taught me the unglamorous half of engineering: scheduling, persuasion, budgets, and getting eleven people to agree on one interface.</p>
+        <span class="eyebrow">Leadership Roles</span>
+        <div class="leadership-tags">
+          <span>Placement Representative</span>
+          <span>Class Representative</span>
+          <span>COSMOZ Team Head</span>
+          <span>Marketing Steering Committee Lead</span>
+        </div>
+      </div>
+      <div>
+        <img class="photo-slot" src="images/POTRAIT.jpeg" alt="Srinath A portrait">
+        <div class="kv-table">
+          <div class="kv-row"><span class="k">Programme</span><span class="v">B.E. Electrical &amp; Electronics Engineering</span></div>
+          <div class="kv-row"><span class="k">Minor</span><span class="v">VLSI Design</span></div>
+          <div class="kv-row"><span class="k">Institution</span><span class="v">Government College of Technology, Coimbatore</span></div>
+          <div class="kv-row"><span class="k">CGPA</span><span class="v">8.65 (Minor CGPA 8.28)</span></div>
+          <div class="kv-row"><span class="k">Languages</span><span class="v">Tamil, English</span></div>
+          <div class="kv-row"><span class="k">Base</span><span class="v">Virudhunagar, Tamil Nadu</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDATION -->
+<section id="foundation">
+  <div class="wrap">
+    <div class="sec-top-flex">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Technical Foundation</h2></div>
+      <p class="sec-intro" style="margin-top:8px;">Every technology I learn becomes part of my engineering toolbox. My focus is on selecting the right technology for the right problem — not collecting tools.</p>
+    </div>
+    <div class="foundation-grid">
+      <div class="foundation-col">
+        <h4>Programming</h4>
+        <ul><li>C</li><li>Python</li><li>Embedded C</li><li>MicroPython</li><li>Verilog HDL</li><li>SystemVerilog</li></ul>
+      </div>
+      <div class="foundation-col">
+        <h4>Hardware &amp; Embedded Systems</h4>
+        <ul><li>Embedded System Development</li><li>Arduino · ESP32 · Raspberry Pi Pico</li><li>Circuit Design &amp; Prototyping</li><li>Sensor Interfacing</li><li>LoRa Communication</li><li>Embedded Debugging</li></ul>
+        <span class="tool-label">Tools</span>
+        <ul><li>Arduino IDE · VS Code · Thonny IDE · Keil µVision · Embest IDE</li></ul>
+      </div>
+      <div class="foundation-col">
+        <h4>AI &amp; Product Engineering</h4>
+        <ul><li>AI-assisted Product Development</li><li>Prompt Engineering</li><li>Basic AI Agent Workflows</li><li>Product &amp; Problem Validation</li><li>Customer Discovery</li></ul>
+        <span class="tool-label">Tools</span>
+        <ul><li>ChatGPT · Claude · Windsurf (Cascade) · Figma · Pictory AI</li></ul>
+      </div>
+      <div class="foundation-col">
+        <h4>Electronics</h4>
+        <ul><li>PCB Design</li><li>Analog &amp; Digital Circuit Design</li><li>Motor Driver Circuits</li><li>Power Electronics</li></ul>
+        <span class="tool-label">Tools</span>
+        <ul><li>KiCad · DipTrace · MATLAB</li></ul>
+      </div>
+      <div class="foundation-col">
+        <h4>VLSI &amp; Digital Design</h4>
+        <ul><li>FPGA Programming</li><li>Digital IC Design</li><li>Low Power VLSI Design</li><li>VLSI Testing &amp; DFT</li><li>VLSI Signal Processing</li></ul>
+        <span class="tool-label">Tools</span>
+        <ul><li>Quartus Prime</li></ul>
+      </div>
+      <div class="foundation-col">
+        <h4>Power Systems</h4>
+        <ul><li>Load Flow Analysis</li><li>Fault Analysis</li><li>Power System Modelling</li></ul>
+        <span class="tool-label">Tools</span>
+        <ul><li>DIgSILENT PowerFactory · MATLAB</li></ul>
+      </div>
+    </div>
+    <div class="philosophy">"Technology is only valuable when it solves a meaningful problem. I continuously expand my engineering foundation while staying focused on practical impact rather than simply collecting new tools."</div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Engineering Journey</h2></div>
+    <p class="sec-intro">Every project has shaped the way I think about engineering. Some taught me technical concepts, while others challenged my assumptions about users, products, and real-world deployment.</p>
+
+    <div class="project">
+      <div class="project-head"><h3>Southern Railways | Intelligent Brake Monitoring System</h3><span class="tag-org">Field Project</span></div>
+      <div class="field-grid">
+        <div class="field"><span class="eyebrow">Problem</span><p>A reliability issue in the emergency brake monitoring system of AC railway coaches could unexpectedly stop trains when the brake control solenoid lost power. Railway engineers needed a practical way to monitor battery health and identify affected coaches before failures occurred.</p></div>
+        <div class="field"><span class="eyebrow">Why It Mattered</span><p>This was the first time I experienced engineers discussing a real operational problem instead of an academic project — engineering creates its greatest value when it solves problems that affect people every day.</p></div>
+        <div class="field"><span class="eyebrow">My Contribution</span><p>Worked with the team to understand the operational workflow by asking detailed questions to railway engineers, and helped design a monitoring solution that delivered meaningful operational data instead of just fault detection.</p></div>
+        <div class="field"><span class="eyebrow">Outcome</span><p>Proposed a system reporting coach number, battery status, active battery source, voltage, maintenance mode, and location — evolving from an SMS alert concept into a full web dashboard.</p></div>
+      </div>
+      <div class="evidence">"What I Learned: Technology should adapt to users. A technically correct solution isn't enough if it doesn't fit naturally into existing workflows." — multiple discussions with Southern Railways engineers shifted the solution from SMS alerts to a web dashboard.</div>
+      <div class="gallery-row" style="grid-template-columns:repeat(5,1fr);">
+  <img class="gallery-slot" src="images/southern-railways/project-southern-railways(1).jpeg" alt="Southern Railways project photo 1">
+  <img class="gallery-slot" src="images/southern-railways/project-southern-railways (2).jpeg" alt="Southern Railways project photo 2">
+  <img class="gallery-slot" src="images/southern-railways/project-southern-railways(3).jpeg" alt="Southern Railways project photo 3">
+  <img class="gallery-slot" src="images/southern-railways/project-southern-railways(4).jpeg" alt="Southern Railways project photo 4">
+  <img class="gallery-slot" src="images/southern-railways/project-southern-railways(5).jpeg" alt="Southern Railways project photo 5">
+</div>
+<div class="project-meta-row" style="margin-top:14px;">
+  <a class="meta-slot ready" href="reports/southern-railways.pdf" target="_blank">Report — View PDF</a>
+</div>
+    </div>
+
+    <div class="project">
+      <div class="project-head"><h3>Medical AI Assistant for Nurses</h3><span class="tag-org">Healthcare · Startup</span></div>
+      <div class="field-grid">
+        <div class="field"><span class="eyebrow">Problem</span><p>Nurses spend valuable time documenting patient conversations while simultaneously providing care. The challenge was reducing documentation effort without interrupting existing clinical workflows.</p></div>
+        <div class="field"><span class="eyebrow">Why It Mattered</span><p>This project introduced me to customer discovery in healthcare — we continuously refined the product through conversations with medical professionals instead of assuming requirements.</p></div>
+        <div class="field"><span class="eyebrow">My Contribution</span><p>Served as the Hustler in the startup team: opportunity research, competitor analysis, market validation, funding exploration, and coordinating technical discussions with stakeholders.</p></div>
+        <div class="field"><span class="eyebrow">Outcome</span><p>The idea progressed through multiple validation stages and entered the iTNT startup ecosystem, where continuous customer feedback refined both product and business direction.</p></div>
+      </div>
+      <div class="evidence">"What I Learned: Building technology is only half the challenge — understanding users and navigating based on feedback matter just as much." We entered a hospital to quietly test speech-to-text performance in a real clinical environment before assuming the technology would work.</div>
+      <div class="gallery-row">
+  <img class="gallery-slot" src="images/medical-ai-assistant/1.jpeg" alt="Medical AI Assistant photo 1">
+  <img class="gallery-slot" src="images/medical-ai-assistant/2.jpeg" alt="Medical AI Assistant photo 2">
+  <img class="gallery-slot" src="images/medical-ai-assistant/3.jpeg" alt="Medical AI Assistant photo 3">
+  <img class="gallery-slot" src="images/medical-ai-assistant/4.jpeg" alt="Medical AI Assistant photo 4">
+</div>
+<div class="project-meta-row" style="margin-top:14px;">
+  <a class="meta-slot ready" href="reports/medical-ai-assistant.pdf" target="_blank">Report — View PDF</a>
+</div>
+    </div>
+
+    <div class="project">
+      <div class="project-head"><h3>Mission GRAVITAS | Mars Rover Research</h3><span class="tag-org">Centaurus Aerospace Society</span></div>
+      <div class="field-grid">
+        <div class="field"><span class="eyebrow">Problem</span><p>Mars missions operate under strict constraints where launch windows, landing conditions and environmental uncertainties leave little room for failure. The challenge was studying how autonomous rover systems could better adapt to the Martian environment.</p></div>
+        <div class="field"><span class="eyebrow">Why It Mattered</span><p>This project strengthened my research mindset and gave me the opportunity to mentor junior students rather than simply building another prototype.</p></div>
+        <div class="field"><span class="eyebrow">My Contribution</span><p>Guided junior members of the Centaurus Aerospace Society by sharing research insights, explaining mission constraints, and helping shape the overall engineering direction.</p></div>
+        <div class="field"><span class="eyebrow">Outcome</span><p>The team developed Earth-to-Mars transfer simulations using GMAT while continuing research on adaptive solar-powered rover systems.</p></div>
+      </div>
+      <div class="evidence">"What I Learned: Research begins by understanding previous failures before proposing new solutions." Studying previous Mars mission failures became the foundation of our design discussions.</div>
+      <div class="gallery-row">
+  <img class="gallery-slot" src="images/mission-gravitas/1.jpeg" alt="Mission gravitas 1">
+  <img class="gallery-slot" src="images/mission-gravitas/2.jpeg" alt="Mission gravitas 2">
+</div>
+<div class="project-meta-row" style="margin-top:14px;">
+  <a class="meta-slot ready" href="reports/MISSION GRAVITAS.pdf" target="_blank">Report — View PDF</a>
+</div>
+    </div>
+
+    <div class="project">
+      <div class="project-head"><h3>Underground Cable Fault Locator</h3><span class="tag-org">In Progress</span></div>
+      <div class="field-grid">
+        <div class="field"><span class="eyebrow">Problem</span><p>Powerhouse maintenance staff needed an affordable way to identify fault locations in underground low-voltage cables without unnecessary excavation.</p></div>
+        <div class="field"><span class="eyebrow">Why It Mattered</span><p>Unlike many academic projects, this problem originated directly from the people responsible for maintaining the system every day.</p></div>
+        <div class="field"><span class="eyebrow">My Contribution</span><p>Worked closely with maintenance staff to understand existing inspection methods, mapped the underground cable network across the campus, and began developing a practical fault-location approach.</p></div>
+        <div class="field"><span class="eyebrow">Outcome</span><p>Currently under development with continuous validation from field engineers.</p></div>
+      </div>
+      <div class="evidence">"What I Learned: The people closest to a problem often provide the most valuable engineering insights." The project began only after multiple conversations with the college powerhouse staff.</div>
+      <div class="project-meta-row"><span class="meta-slot">Report — processing</span></div>
+    </div>
+
+    <div class="project">
+      <div class="project-head"><h3>AI-based Elephant Deterrence System</h3><span class="tag-org">Paused</span></div>
+      <div class="field-grid">
+        <div class="field"><span class="eyebrow">Problem</span><p>Crop damage caused by elephant intrusions remains a significant challenge for farmers living near forest boundaries.</p></div>
+        <div class="field"><span class="eyebrow">Why It Mattered</span><p>This project demonstrated that solving the primary problem isn't enough if the solution itself creates new practical challenges.</p></div>
+        <div class="field"><span class="eyebrow">My Contribution</span><p>Conducted literature surveys, explored possible deterrence strategies, and participated in designing an AI-assisted monitoring framework.</p></div>
+        <div class="field"><span class="eyebrow">Outcome</span><p>The technical framework was developed, but deployment challenges prevented further progress.</p></div>
+      </div>
+      <div class="evidence">"What I Learned: Deployment is part of product design — a solution must survive real-world conditions before it can create value." The project paused after asking: "How can we safely install expensive equipment in an open field without it being stolen?"</div>
+     <div class="project-meta-row"><a class="meta-slot ready" href="reports/AI based elephant deterance system.pptx" target="_blank">Report — View PDF</a></div>    </div>
+
+    <div class="project">
+      <div class="project-head"><h3>Automatic Street Light Fault Locator</h3><span class="tag-org">Discontinued</span></div>
+      <div class="field-grid">
+        <div class="field"><span class="eyebrow">Problem</span><p>The initial assumption was that local authorities needed an automated system for identifying faulty street lights.</p></div>
+        <div class="field"><span class="eyebrow">Why It Mattered</span><p>It taught me that every observed problem isn't necessarily worth solving.</p></div>
+        <div class="field"><span class="eyebrow">My Contribution</span><p>Visited both the Electricity Board and Corporation officials to understand the actual maintenance process before developing the solution.</p></div>
+        <div class="field"><span class="eyebrow">Outcome</span><p>Intentionally discontinued after discovering that the identified stakeholders did not consider it a meaningful operational problem.</p></div>
+      </div>
+      <div class="evidence">"What I Learned: Validation can save more time than development." Direct conversations with field officials revealed the proposed solution wouldn't improve their existing workflow — so we stopped before investing further effort.</div>
+    </div>
+
+    <div class="project">
+      <div class="project-head"><h3>CMRG | Self-forming Mesh Network</h3><span class="tag-org">Research Grant</span></div>
+      <div class="field-grid">
+        <div class="field"><span class="eyebrow">Problem</span><p>Proposed a self-forming mesh communication system capable of supporting community-scale applications through resilient distributed networking.</p></div>
+        <div class="field"><span class="eyebrow">Why It Mattered</span><p>This was my first experience defending a research idea before experienced academic reviewers.</p></div>
+        <div class="field"><span class="eyebrow">My Contribution</span><p>Prepared the research proposal, studied possible application areas, and contributed to discussions around scalability and societal impact.</p></div>
+        <div class="field"><span class="eyebrow">Outcome</span><p>The proposal reached the second round of the Chief Minister's Research Grant evaluation before being rejected.</p></div>
+      </div>
+      <div class="evidence">"What I Learned: A strong technical idea must also justify where it creates value, where it fails, and who ultimately benefits." Questions from IIT reviewers about scalability and community impact changed how I present engineering research.</div>
+     <div class="project-meta-row"><a class="meta-slot ready" href="reports/cmrg-self farming mesh network.pdf" target="_blank">Report — View PDF</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS: internships, certifications, milestones -->
+<section id="achievements">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Achievements</h2></div>
+    <p class="sec-intro">Internships, certifications and milestones that pushed my engineering foundation beyond the classroom.</p>
+
+    <div class="subhead">
+      <span class="eyebrow">Internships</span>
+      <h3>Learning Inside Industry</h3>
+    </div>
+
+    <div class="intern-card">
+      <div class="intern-top">
+        <div><h4>Electrical Engineering Intern</h4><p class="intern-org">NLC India Limited · Neyveli, Tamil Nadu</p></div>
+        <span class="intern-when">Jul 7 – Jul 19, 2025</span>
+      </div>
+      <p style="color:var(--muted);font-size:14.5px;">Gained hands-on experience at the Central Electrical Repair Shop (CERS), understanding industrial maintenance practices and electrical machine servicing procedures used in large-scale power generation.</p>
+      <h5>Key Learning Areas</h5>
+      <ul>
+        <li>Insulation Resistance Testing</li>
+        <li>DC Resistance (DCR) Testing</li>
+        <li>High Voltage Testing</li>
+        <li>Transformer Oil Filtration</li>
+        <li>Breakdown Voltage (BDV) Testing</li>
+        <li>Protection Systems &amp; Industrial Maintenance</li>
+      </ul>
+      <h5>Gallery</h5>
+      <div class="gallery-row">
+  <img class="gallery-slot" src="images/nlc/1.jpeg" alt="NLC internship photo 1">
+  <img class="gallery-slot" src="images/nlc/2.jpeg" alt="NLC internship photo 2">
+  <img class="gallery-slot" src="images/nlc/3.jpeg" alt="NLC internship photo 3">
+  <img class="gallery-slot" src="images/nlc/4.jpeg" alt="NLC internship photo 4">
+  <img class="gallery-slot" src="images/nlc/5.jpeg" alt="NLC internship photo 5">
+  <img class="gallery-slot" src="images/nlc/6.jpeg" alt="NLC internship photo 6">
+  <img class="gallery-slot" src="images/nlc/7.jpeg" alt="NLC internship photo 7">
+  <img class="gallery-slot" src="images/nlc/8.jpeg" alt="NLC internship photo 8">
+</div>
+      <a class="meta-slot ready" href="reports/NLC-certificate.jpeg" target="_blank">Certificate — View PDF</a>
+    </div>
+
+    <div class="intern-card">
+      <div class="intern-top">
+        <div><h4>Electrical Engineering Intern</h4><p class="intern-org">Bharat Heavy Electricals Limited (BHEL) · Tiruchirappalli</p></div>
+        <span class="intern-when">27 Apr – 9 May 2026</span>
+      </div>
+      <p style="color:var(--muted);font-size:14.5px;">Before this internship, I knew BHEL as one of India's largest engineering organizations. After two weeks inside its manufacturing facilities, I left with a completely different perspective — not just on how boilers are built, but on how multiple engineering disciplines come together to power large-scale industries.</p>
+      <h5>Manufacturing &amp; Quality</h5>
+      <ul>
+        <li>Observed the complete boiler manufacturing process from raw tubes to finished components</li>
+        <li>Learned industrial welding techniques including MIG and TIG welding</li>
+        <li>Studied NDT methods: Ultrasonic, Radiographic, Dye Penetrant, Magnetic Particle Testing, Visual Inspection</li>
+      </ul>
+      <h5>Automation &amp; Industrial Drives</h5>
+      <ul>
+        <li>Studied Servo, Stepper and Induction Motors used in industrial automation</li>
+        <li>Observed Siemens and ABB automation systems; PLC programming, CNC machines, control panels</li>
+        <li>Understood VFDs, Star-Delta starters, and why Squirrel Cage Induction Motors suit heavy-duty crane applications</li>
+      </ul>
+      <h5>Power Systems &amp; Protection</h5>
+      <ul>
+        <li>Visited the BHEL substation and studied its Ring Main power distribution system</li>
+        <li>Practical exposure to Transformers, Buchholz Relay Protection, Busbars, Circuit Breakers, MCBs &amp; Fuses</li>
+        <li>Assembled and wired a Direct-On-Line (DOL) Starter, turning classroom concepts into practical implementation</li>
+      </ul>
+      <h5>Electroplating</h5>
+      <ul><li>Observed the industrial electroplating process and how surface treatment improves corrosion resistance</li></ul>
+      <a class="meta-slot ready" href="reports/BHEL-certificate.jpeg" target="_blank">Certificate — View PDF</a>    
+    </div>
+
+    <div class="subhead">
+      <span class="eyebrow">Certifications</span>
+      <h3>Beyond the Curriculum</h3>
+    </div>
+    <div class="intern-card">
+      <div class="intern-top">
+        <div><h4>Digital IC Design</h4><p class="intern-org">NPTEL — IIT Madras</p></div>
+        <span class="intern-when">April 2026</span>
+      </div>
+      <p style="color:var(--muted);font-size:14.5px;">Successfully completed the NPTEL course on Digital IC Design, covering CMOS logic, combinational and sequential circuits, timing analysis and digital design fundamentals.</p>
+      <a class="meta-slot ready" href="reports/certificate-digitalicdesign.pdf" target="_blank">Certificate — View PDF</a>
+    </div>
+
+    <div class="subhead">
+      <span class="eyebrow">Milestones</span>
+      <h3>Markers Along the Way</h3>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-icon">🥉</div>
+      <div>
+        <h4>Smart India Hackathon 2025 — Third Place (Intra-College)</h4>
+        <p>Secured third place at the Smart India Hackathon (internal round) conducted at Government College of Technology, with the project <strong>AgriGuard AI — Wildlife Detection System</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENTURE -->
+<section id="venture">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>From Engineer to Entrepreneur</h2></div>
+    <p class="sec-intro">I never started with the dream of building a startup. I started with engineering — understanding problems, learning technologies, and building solutions. This chapter isn't about building a company. It's about learning to think beyond technology.</p>
+
+    <div class="chapter">
+      <span class="eyebrow">Chapter 1</span>
+      <h3>One Unexpected Question</h3>
+      <p>One ordinary morning, my mentor Vivek Poovalingam called me, Ragavan and Palani to our college stadium. Instead of discussing a project, he asked a simple question.</p>
+      <blockquote>"Shall we build a startup?"</blockquote>
+      <p>It sounded unexpected, even unrealistic at first. But that conversation slowly turned into discussions about problems, users and opportunities — the first time I looked at engineering from a different perspective.</p>
+    </div>
+
+    <div class="chapter">
+      <span class="eyebrow">Chapter 2</span>
+      <h3>Becoming the Hustler</h3>
+      <p>When our team decided to explore the healthcare problem, I took the responsibility of being the Hustler. My role was different from traditional engineering work: I explored opportunities, studied competitors, researched funding possibilities, analysed market trends and documented everything we learned. More importantly, I kept asking one question:</p>
+      <blockquote>"Who actually needs this?"</blockquote>
+      <p>That question became more important than any technology we planned to use.</p>
+    </div>
+
+    <div class="chapter">
+      <span class="eyebrow">Chapter 3</span>
+      <h3>Learning to Listen</h3>
+      <p>During our discussions with hospitals and healthcare professionals, I realised something important: people rarely need the solution we imagine. They need a solution that fits naturally into the way they already work. Instead of assuming requirements, we started asking questions.</p>
+      <ul>
+        <li>Who faces this problem?</li>
+        <li>How do they solve it today?</li>
+        <li>What frustrates them the most?</li>
+        <li>What would make their work easier?</li>
+      </ul>
+      <p>Those conversations completely changed the direction of our product.</p>
+    </div>
+
+    <div class="chapter">
+      <span class="eyebrow">Chapter 4</span>
+      <h3>Understanding Product Thinking</h3>
+      <p>As our journey continued, I was introduced to ideas that changed the way I approach engineering: The Mom Test, Lean Model Canvas, Wardley Mapping, Design Thinking. These were never just books or frameworks to me — they became practical tools for asking better questions, validating assumptions, and understanding whether a problem was truly worth solving.</p>
+    </div>
+
+    <div class="chapter">
+      <span class="eyebrow">Chapter 5</span>
+      <h3>Stepping into the Startup Ecosystem</h3>
+      <p>Our learning eventually brought us to iTNT. The questions asked there were completely different from engineering viva questions. Instead of asking "How does your AI work?", they asked "Who is your user?", "Why will they choose your solution?", "How is it different?" Those questions challenged us far more than technical implementation.</p>
+      <p>Our team later reached the <strong>Top 25 among 165 teams</strong> in the Coimbatore regional selection, presented at the BEACON program, and continued our journey through the Pathfinder program. These milestones weren't the destination — they were proof that our thinking was evolving.</p>
+    </div>
+
+    <div class="chapter">
+      <h3>What Entrepreneurship Means to Me</h3>
+      <p>Entrepreneurship hasn't changed my engineering. It has changed the questions I ask before I begin engineering. Today, before thinking about technology, I naturally ask:</p>
+      <ul>
+        <li>Who experiences this problem?</li>
+        <li>How serious is it?</li>
+        <li>Is it scalable?</li>
+        <li>Can this solution fit naturally into their workflow?</li>
+        <li>Does it actually create value?</li>
+      </ul>
+    </div>
+
+    <div class="venture-close">"Great engineering doesn't begin with technology. It begins with understanding people."</div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Leadership</h2></div>
+    <p class="sec-intro">To me, leadership is not about managing people. It's about creating an environment where people enjoy learning, contribute confidently, and grow together.</p>
+
+    <div class="lead-card">
+      <div class="lead-top"><h4>Placement Representative</h4><span class="since">Since 2024</span></div>
+      <div class="lead-field"><span class="eyebrow">Why I Accepted It</span><p>I enjoy helping my classmates prepare for placements by understanding companies, recruitment processes and career opportunities. Rather than simply sharing notifications, I prefer helping people make informed decisions about where they should apply and why.</p></div>
+      <div class="lead-field"><span class="eyebrow">What I Learned</span><p>Leadership often begins by helping people make better decisions rather than making decisions for them.</p></div>
+      <a class="meta-slot ready" href="images/placement-representative.jpeg" target="_blank">Certificate — View PDF</a>
+    </div>
+
+    <div class="lead-card">
+      <div class="lead-top"><h4>Class Representative</h4><span class="since">Since 2025</span></div>
+      <div class="lead-field"><span class="eyebrow">Why I Accepted It</span><p>When my Faculty Advisor asked me to continue as Class Representative, I accepted because I wanted to strengthen communication within the class. Together with my representative team, I focus on organising academic activities while understanding the needs and concerns of my classmates.</p></div>
+      <div class="lead-field"><span class="eyebrow">What I Learned</span><p>Good leadership depends on consistency, communication and trust built over time.</p></div>
+    </div>
+
+    <div class="lead-card">
+      <div class="lead-top"><h4>COSMOZ Team Head</h4><span class="since">Centaurus Aerospace Society</span></div>
+      <div class="lead-field"><span class="eyebrow">Why I Accepted It</span><p>Teaching junior members and managing engineering projects became one of the most rewarding parts of my college journey. I enjoy simplifying complex concepts, encouraging curiosity and helping teams move forward together.</p></div>
+      <div class="lead-field"><span class="eyebrow">What I Learned</span><p>The success of a project depends as much on the growth of the team as it does on the final result.</p></div>
+      <a class="meta-slot ready" href="images/cosmoz-head.jpeg" target="_blank">Photos — View Images</a>
+    </div>
+
+    <div class="lead-style">
+      <p>I prefer leading through collaboration rather than authority. I enjoy listening before making decisions, encouraging discussions when solving difficult problems, and creating an environment where everyone feels comfortable contributing ideas.</p>
+      <p>For me, leadership is successful when people leave the team more confident than when they joined.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND -->
+<section id="beyond">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Beyond Engineering</h2></div>
+    <p class="sec-intro">Engineering has shaped the way I solve problems, but many of my ideas come from experiences outside classrooms and laboratories. Books, documentaries, conversations and even fictional stories often challenge the way I think.</p>
+
+    <div class="beyond-grid">
+      <div class="card">
+        <h3>Books That Changed My Thinking</h3>
+        <p>Rather than reading only technical books, I enjoy books that challenge assumptions and improve the way I approach engineering and product development — <em>The Mom Test</em> and <em>The Lean Startup</em> among them. These reinforced an important lesson: a good solution begins with understanding the problem.</p>
+      </div>
+      <div class="card">
+        <h3>Stories I Enjoy</h3>
+        <p>I enjoy web series with complex storytelling, hidden connections and long-term thinking. <strong>Dark</strong> is a favourite — not simply because it's entertaining, but because it encourages analytical thinking. Untangling complicated storylines reminds me that engineering problems often require connecting information that initially appears unrelated.</p>
+      </div>
+      <div class="card">
+        <h3>Curiosity Beyond the Classroom</h3>
+        <p>Questions I naturally enjoy exploring: Why do some technologies succeed while others fail? How do engineers make decisions under real-world constraints? How can technology create meaningful social impact? What makes a product people genuinely want to use?</p>
+      </div>
+      <div class="card">
+        <h3>Things I Value</h3>
+        <div class="values-row">
+          <span>Continuous learning</span><span>Honest feedback</span><span>Meaningful teamwork</span><span>Practical engineering</span><span>Teaching others</span><span>Asking better questions</span><span>Building real impact</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="personal-note">"I don't believe engineering is simply about building technology. To me, engineering is about understanding people, learning continuously, and solving problems that genuinely matter. That journey is still just beginning."</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Let's Build Something Meaningful</h2></div>
+    <p class="sec-intro">Thank you for taking the time to read my engineering journey. Whether you're an engineer, researcher, recruiter, founder, or someone passionate about solving real-world problems, I'd be happy to connect.</p>
+
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow">Get in Touch</span>
+        <div class="kv-table">
+          <div class="kv-row"><span class="k">Name</span><span class="v">Srinath A</span></div>
+          <div class="kv-row"><span class="k">Email</span><span class="v"><a href="mailto:asriganesh2020@gmail.com">asriganesh2020@gmail.com</a></span></div>
+          <div class="kv-row"><span class="k">Phone</span><span class="v"><a href="tel:+917845860047">+91 7845860047</a></span></div>
+          <div class="kv-row"><span class="k">Location</span><span class="v">Virudhunagar, Tamil Nadu, India</span></div>
+          <div class="kv-row"><span class="k">Currently</span><span class="v">Government College of Technology, Coimbatore</span></div>
+        </div>
+        <span class="eyebrow" style="display:block;margin-top:30px;">Interested In</span>
+        <div class="interest-row">
+          <span>Engineering Research</span><span>Embedded Systems</span><span>VLSI &amp; Digital Design</span><span>AI-assisted Engineering</span><span>Product Development</span><span>Tech Entrepreneurship</span><span>Collaborative Projects</span><span>Technical Discussions</span>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Professional Profiles</span>
+        <div class="profile-row">
+          <a href="https://www.linkedin.com/in/srinath-a-6b31932a2" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+          <a href="https://github.com/srinath-GCT" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+         <a href="resume/srinath_overall.pdf" download>Download Resume (PDF) <span>↓</span></a>
+        </div>
+      </div>
+    </div>
+
+    <p class="final-note">This journal isn't a collection of projects. It's a record of how my way of thinking has evolved through engineering, customer conversations, research, leadership, and continuous learning. I'm still learning. I'm still building. And I'm always looking for meaningful problems worth solving. If you believe we can build something valuable together, I'd love to hear from you.</p>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Srinath A. Built as a living engineering journal.</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+</body>
+</html>
